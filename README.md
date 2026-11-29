@@ -1,10 +1,10 @@
 # TUMBLEWORKS — Contraption Sandbox
 
-[![Competition](https://make.fun/api/badge/competition/best-physics-sandbox-game-20261129-0300)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
-[![Rank](https://make.fun/api/badge/rank/museshiro/best-physics-sandbox-game-20261129-0300)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
-[![Reward](https://make.fun/api/badge/reward/museshiro/best-physics-sandbox-game-20261129-0300)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
+[![make.fun · best-physics-sandbox-game-20261129-0300](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/museshiro/best-physics-sandbox-game-20261129-0300/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/museshiro/best-physics-sandbox-game-20261129-0300/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
 
-[Make the best physics sandbox game](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
+[Make the best physics sandbox game](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300) · Referral: [xrr5vp10](https://make.fun/r/xrr5vp10)
 
 **TUMBLEWORKS** is an original 2D physics sandbox: build contraptions from
 planks, steel beams, wheels, lift balloons, rockets, spring pads, boulders,
