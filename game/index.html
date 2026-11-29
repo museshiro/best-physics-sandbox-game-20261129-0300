@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUMBLEWORKS — Contraption Sandbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">🧱</span>
+      <span class="title">TUMBLEWORKS</span>
+      <span class="subtitle">contraption sandbox</span>
+    </div>
+    <div class="mode-switch">
+      <button id="btnBuild" class="mode-btn active" title="Build mode (B)">🔧 BUILD</button>
+      <button id="btnPlay" class="mode-btn play" title="Play / pause (Space)">▶ PLAY</button>
+      <button id="btnReset" class="mode-btn" title="Reset level">↺ RESET</button>
+    </div>
+    <div class="hud">
+      <span class="hud-item" id="hudLevel">Sandbox</span>
+      <span class="hud-item">⭐ <b id="hudScore">0</b></span>
+      <span class="hud-item">🧩 <b id="hudParts">0</b> parts</span>
+      <span class="hud-item" id="hudMode">BUILD MODE</span>
+    </div>
+  </header>
+
+  <div id="mainRow">
+    <aside id="palette">
+      <h2>PARTS</h2>
+      <div id="partList"></div>
+      <div class="palette-tools">
+        <label class="tool-row"><input type="checkbox" id="chkWeld" checked> Weld joints</label>
+        <label class="tool-row"><input type="checkbox" id="chkGrid" checked> Snap to grid</label>
+        <button id="btnClear" class="tool-btn">🗑 Clear build</button>
+        <button id="btnBoom" class="tool-btn boom">💥 DETONATE TNT</button>
+      </div>
+      <div class="hint">
+        <p><b>Click</b> a part, then <b>click</b> the yard to place it.</p>
+        <p><b>Drag</b> a placed part to move it. <b>R</b> rotate · <b>Del</b> delete · <b>Space</b> play/pause · <b>1–9,0</b> pick part · <b>G</b> gravity</p>
+      </div>
+    </aside>
+
+    <div id="stageWrap">
+      <canvas id="tumbleCanvas" width="960" height="640"></canvas>
+      <div id="banner" class="hidden"></div>
+      <div id="goalBar"><span id="goalText">Free play — build anything, then press PLAY and watch it tumble.</span></div>
+    </div>
+
+    <aside id="sidePanel">
+      <h2>CHALLENGES</h2>
+      <div id="levelList"></div>
+      <h2>PHYSICS</h2>
+      <label class="slider-row">Gravity <span id="gravVal">1.0×</span>
+        <input type="range" id="sldGravity" min="0" max="2" step="0.1" value="1">
+      </label>
+      <label class="slider-row">Wind <span id="windVal">0</span>
+        <input type="range" id="sldWind" min="-1" max="1" step="0.1" value="0">
+      </label>
+      <div class="preset-row">
+        <button class="preset" data-g="0.16">🌙 Moon</button>
+        <button class="preset" data-g="1">🌍 Earth</button>
+        <button class="preset" data-g="2.5">🪐 Heavy</button>
+      </div>
+      <label class="tool-row"><input type="checkbox" id="chkSound" checked> Sound FX</label>
+      <div class="stars-box" id="starsBox">No stars yet — finish a challenge!</div>
+    </aside>
+  </div>
+
+  <footer id="statusBar">
+    <span id="statusText">Ready. Pick a part and start building.</span>
+    <span class="credit">TUMBLEWORKS · an original physics sandbox · sounds synthesized live, no files</span>
+  </footer>
+</div>
+<script src="vendor/matter.min.js"></script>
+<script src="src/parts.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/levels.js"></script>
+<script src="src/render.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
