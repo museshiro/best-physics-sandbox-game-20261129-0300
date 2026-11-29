@@ -1,27 +1,32 @@
-// TUMBLEWORKS entry program (Node 22, standard library only).
-// Copies game/ and screenshots/ into the output directory and writes
-// dossier.json with buildDossier from vendor/makefun-game.ts.
-// It writes only to the output directory (MAKEFUN_OUTPUT_DIR or /output).
-
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { buildDossier } from './vendor/makefun-game.ts';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildDossier } from "./vendor/makefun-game.ts";
 
 const repoRoot = dirname(fileURLToPath(import.meta.url));
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
-// Start from a clean output directory so both runs write identical bytes.
-rmSync(outDir, { recursive: true, force: true });
+const gameDir = join(repoRoot, "game");
+const screenshotsDir = join(repoRoot, "screenshots");
+
+if (!existsSync(gameDir)) {
+  throw new Error("game/ is missing from the repository");
+}
+if (!existsSync(screenshotsDir)) {
+  throw new Error("screenshots/ is missing from the repository");
+}
+
+// Never delete the output directory itself: on the grader its parent is a
+// read-only filesystem, so removing it fails with EACCES (exit 1 before any
+// file is copied). Create it if needed, then clear only its contents so a
+// re-run stays deterministic.
 mkdirSync(outDir, { recursive: true });
+for (const child of readdirSync(outDir)) {
+  rmSync(join(outDir, child), { recursive: true, force: true });
+}
 
-const gameSrc = join(repoRoot, 'game');
-const shotsSrc = join(repoRoot, 'screenshots');
-if (!existsSync(gameSrc)) throw new Error('game/ is missing from the repository');
-if (!existsSync(shotsSrc)) throw new Error('screenshots/ is missing from the repository');
-
-cpSync(gameSrc, join(outDir, 'game'), { recursive: true });
-cpSync(shotsSrc, join(outDir, 'screenshots'), { recursive: true });
+cpSync(gameDir, join(outDir, "game"), { recursive: true });
+cpSync(screenshotsDir, join(outDir, "screenshots"), { recursive: true });
 
 const dossier = buildDossier(outDir, {
   text_max_bytes: 163840,
@@ -30,7 +35,13 @@ const dossier = buildDossier(outDir, {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 });
-writeFileSync(join(outDir, 'dossier.json'), dossier);
-if (dossier.length > 1572864) throw new Error('dossier.json exceeds the 1.5 MiB cap: ' + dossier.length + ' bytes');
 
-console.log('TUMBLEWORKS handed in: game/ + screenshots/ + dossier.json (' + dossier.length + ' bytes) -> ' + outDir);
+if (dossier.length > 1572864) {
+  throw new Error(`dossier.json exceeds the 1.5 MiB cap: ${dossier.length} bytes`);
+}
+
+writeFileSync(join(outDir, "dossier.json"), dossier);
+
+console.log(
+  `TUMBLEWORKS handed in: game/ + screenshots/ + dossier.json (${dossier.length} bytes) -> ${outDir}`,
+);
